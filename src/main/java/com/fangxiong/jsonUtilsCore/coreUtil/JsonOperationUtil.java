@@ -15,7 +15,7 @@ public class JsonOperationUtil {
     private static final Pattern jsonIsNotBlankPattern = Pattern.compile("\\{.*\\S+.*}|\\[.*\\S+.*]");
     private static final Pattern jsonIsBlankMapPattern = Pattern.compile("\\{\\s*}");
     private static final Pattern jsonIsBlankListPattern = Pattern.compile("\\[\\s*]");
-    private static final Pattern jsonIntegerValuePattern = Pattern.compile("-?(\\d+)");
+    private static final Pattern jsonNumberValuePattern = Pattern.compile("-?(\\d+)");
     private static final Pattern jsonDecimalValuePattern = Pattern.compile("-?(\\d+\\.\\d+)");
     private static final Pattern jsonInvalidCharPattern = Pattern.compile(".*([\\\\\\x00-\\x1F@#$%&<>']).*");
 
@@ -64,8 +64,8 @@ public class JsonOperationUtil {
     }
 
     public static void jsonValueValidationChecker(String valueStr,Class<?> valueType){
-        if(valueType==Integer.class||valueType==int.class||valueType==Long.class||valueType==long.class||valueType==short.class||valueType== Short.class){
-            if(!jsonIntegerValuePattern.matcher(valueStr).matches()){
+        if(valueType==Integer.class||valueType==int.class||valueType==short.class){
+            if(!jsonNumberValuePattern.matcher(valueStr).matches()){
                 throw new JsonInvalidValueError("Invalid integer value:"+valueStr);
             } else {
                 try {
@@ -74,7 +74,27 @@ public class JsonOperationUtil {
                     throw new JsonInvalidValueError("Invalid integer value:"+valueStr+",out of range!",e);
                 }
             }
-        } else if (valueType== Float.class||valueType==float.class) {
+        } else if (valueType== Short.class){
+            if(!jsonNumberValuePattern.matcher(valueStr).matches()){
+                throw new JsonInvalidValueError("Invalid short value:"+valueStr);
+            } else {
+                try {
+                    Short.parseShort(valueStr);
+                } catch (Exception e) {
+                    throw new JsonInvalidValueError("Invalid short value:"+valueStr+",out of range!",e);
+                }
+            }
+        }else if (valueType==Long.class||valueType==long.class){
+            if(!jsonNumberValuePattern.matcher(valueStr).matches()){
+                throw new JsonInvalidValueError("Invalid long value:"+valueStr);
+            } else {
+                try {
+                    Long.parseLong(valueStr);
+                } catch (Exception e) {
+                    throw new JsonInvalidValueError("Invalid long value:"+valueStr+",out of range!",e);
+                }
+            }
+        }else if (valueType== Float.class||valueType==float.class) {
             if(!jsonDecimalValuePattern.matcher(valueStr).matches()){
                 throw new JsonInvalidValueError("Invalid float value:"+valueStr);
             }
@@ -87,7 +107,7 @@ public class JsonOperationUtil {
                 throw new JsonInvalidValueError("Invalid boolean value: '"+valueStr+"'");
             }
         } else if (valueType == BigDecimal.class) {
-            if(!jsonDecimalValuePattern.matcher(valueStr).matches()&&!jsonIntegerValuePattern.matcher(valueStr).matches()){
+            if(!jsonDecimalValuePattern.matcher(valueStr).matches()&&!jsonNumberValuePattern.matcher(valueStr).matches()){
                 throw new JsonInvalidValueError("Invalid BigDecimal value: '"+valueStr+"'");
             }
         }
