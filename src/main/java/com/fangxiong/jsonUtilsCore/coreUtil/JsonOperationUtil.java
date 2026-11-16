@@ -97,14 +97,32 @@ public class JsonOperationUtil {
         }else if (valueType== Float.class||valueType==float.class) {
             if(!jsonDecimalValuePattern.matcher(valueStr).matches()){
                 throw new JsonInvalidValueError("Invalid float value:"+valueStr);
+            }else {
+                try {
+                    Float.parseFloat(valueStr);
+                }catch (Exception e) {
+                    throw new JsonInvalidValueError("Invalid float value:"+valueStr+",out of range!",e);
+                }
             }
         } else if (valueType== Double.class||valueType==double.class) {
             if(!jsonDecimalValuePattern.matcher(valueStr).matches()){
                 throw new JsonInvalidValueError("Invalid double value:"+valueStr);
+            }else {
+                try {
+                    Double.parseDouble(valueStr);
+                }catch (Exception e) {
+                    throw new JsonInvalidValueError("Invalid double value:"+valueStr+",out of range!",e);
+                }
             }
         } else if (valueType == Boolean.class || valueType == boolean.class) {
             if(!(valueStr.equals("false")||valueStr.equals("true"))&&!(valueStr.equals("0")||valueStr.equals("1"))){
                 throw new JsonInvalidValueError("Invalid boolean value: '"+valueStr+"'");
+            }else {
+                try {
+                    Boolean.parseBoolean(valueStr);
+                }catch (Exception e) {
+                    throw new JsonInvalidValueError("Invalid double value:"+valueStr,e);
+                }
             }
         } else if (valueType == BigDecimal.class) {
             if(!jsonDecimalValuePattern.matcher(valueStr).matches()&&!jsonNumberValuePattern.matcher(valueStr).matches()){
