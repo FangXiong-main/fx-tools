@@ -270,10 +270,10 @@ public class FunctionTest {
         Map<String, String> keysAndValuesMapWithJsonStr = JsonOperationUtil.getKeysAndValuesMapWithJsonStr(JsonOperationUtil.getUndecoratedJSONStr(json));
         System.out.println(keysAndValuesMapWithJsonStr);
         List<Map<String, List<Map<String, Object>>>> localNestedData;
-        List<Map<String, List<Map<String, Object>>>> o = (List<Map<String, List<Map<String, Object>>>>)JsonUtils.jsonToBean(json, new CustomizeGenericTypes("List<Map<String, List<Map<String, Object>>>>"));
+        Object o = (List<Map<String, List<Map<String, Object>>>>)JsonUtils.jsonToBean(json, new CustomizeGenericTypes("List<Map<String, List<Map<String, String>>>>"));
         System.out.println(o.getClass().getTypeName());
         System.out.println(o);
-        System.out.println(JsonUtils.beanToJson(o));
+        System.out.println(JsonUtils.beanToJson(o,DecorateJson.YES));
     }
 
     //optimizeMapConverterToSupportObjectType

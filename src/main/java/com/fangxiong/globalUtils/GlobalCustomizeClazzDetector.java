@@ -9,12 +9,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 
 public class GlobalCustomizeClazzDetector {
     private static final ArrayList<Class<?>> clazzList = new ArrayList<>();
     private static final ArrayList<Class<?>> genericClazzList = new ArrayList<>();
-    private static final Map<String,Class<?>> detClazzWithStr = new HashMap<>();
+    private static final Map<String,Class<?>> detClazzWithStr = new ConcurrentHashMap<>();
     static {
         clazzList.add(Integer.class);
         clazzList.add(Long.class);
@@ -51,7 +52,6 @@ public class GlobalCustomizeClazzDetector {
 
         detClazzWithStr.put("String",String.class);
         detClazzWithStr.put("Map",Map.class);
-        detClazzWithStr.put("Object",Object.class);
         detClazzWithStr.put("Boolean",Boolean.class);
         detClazzWithStr.put("Integer",Integer.class);
         detClazzWithStr.put("Double",Double.class);
@@ -60,18 +60,19 @@ public class GlobalCustomizeClazzDetector {
         detClazzWithStr.put("Set",Set.class);
     }
 
-    public static Class<?> getClazzWithStr(String str){
-        Class<?> tempClazz = detClazzWithStr.get(str);
-        if (tempClazz == null){
-            try {
-                Class<?> customClazz = Class.forName(str);
-                detClazzWithStr.put(str,customClazz);
-                return customClazz;
-            } catch (ClassNotFoundException e) {
-                throw new CustomizeGenericError("Cannot find the correspond Class file, please try to use full name. Example:'com.example.MyClass'");
-            }
+    public static Class<?> getClazzWithStr(String pathOrName){
+        return detClazzWithStr.computeIfAbsent(pathOrName,GlobalCustomizeClazzDetector::addNewClazzToDetectorPool);
+    }
+
+    private static Class<?> addNewClazzToDetectorPool(String path){
+        if (path.equals("Object")){
+            throw new CustomizeGenericError("Object type is not supported for CustomizeGenericType.");
         }
-        return tempClazz;
+        try {
+            return Class.forName(path);
+        } catch (ClassNotFoundException e) {
+            throw new CustomizeGenericError("Cannot find the correspond Class file, please try to use full name. Example:'com.example.MyClass'");
+        }
     }
 
     public static Boolean isGenericTypeClazz(Class<?> clazz){

@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 public class ObjectConverter implements NonGenericTypeJsonConverter {
 
     private static final Pattern isIntegerPattern = Pattern.compile("-?(\\d+)");
-    private static final Pattern isDicimalPattern = Pattern.compile("-?(\\d+\\.\\d+)");
+    private static final Pattern isDecimalPattern = Pattern.compile("-?(\\d+\\.\\d+)");
     @Override
     public Object convert(String s, Class<?> clazz,Field field) {
         String tempFiledName=null;String tempValue=null;String tempFiledType=null;
@@ -72,11 +72,11 @@ public class ObjectConverter implements NonGenericTypeJsonConverter {
         } else if (objectValueStr.equals("null")) {
             return null;
         } else if (Character.isDigit(objectValueStr.charAt(0))&&objectValueStr.length()<=9){
-            Matcher intergerMatcher = isIntegerPattern.matcher(objectValueStr);
-            Matcher dicimalMatcher = isDicimalPattern.matcher(objectValueStr);
-            if(intergerMatcher.matches()){
+            Matcher integerMatcher = isIntegerPattern.matcher(objectValueStr);
+            Matcher decimalMatcher = isDecimalPattern.matcher(objectValueStr);
+            if(integerMatcher.matches()){
                 return Integer.class;
-            }else if (dicimalMatcher.matches()){
+            }else if (decimalMatcher.matches()){
                 return Double.class;
             }
             return String.class;
