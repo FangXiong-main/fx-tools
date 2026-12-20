@@ -409,6 +409,17 @@ public class JsonOperationUtil {
         return cacheArr;
     }
 
+    public static String getUndecoratedJSONStr2Gen(String originJson){
+        StringBuilder json = new StringBuilder();
+        char[] jsonChars = originJson.toCharArray();
+        for (int i = 0;i<jsonChars.length;i++){
+            if (!Character.isWhitespace(jsonChars[i])){
+                json.append(jsonChars[i]);
+            }
+        }
+        return json.toString();
+    }
+
     public static String getUndecoratedJSONStr(String json){
         return json.replaceAll("\\s+","");
     }
